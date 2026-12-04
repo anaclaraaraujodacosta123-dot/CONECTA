@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta
+      name="description"
+      content="CONECTA RH: informações, atendimento e solicitações de Recursos Humanos em um só lugar."
+    />
+    <title>CONECTA RH | Portal do colaborador</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#inicio" data-route="inicio" aria-label="CONECTA RH, início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M25.7 12.2a10.5 10.5 0 1 0 0 15.6" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <path d="M16.5 20h15M25 14l6 6-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>CONECTA<span>RH</span></strong><small>PORTAL DO COLABORADOR</small></span>
+        </a>
+
+        <div class="nav-caption">ESPAÇO DO COLABORADOR</div>
+        <nav class="main-nav">
+          <a class="nav-link" href="#inicio" data-route="inicio"><span class="nav-icon" data-icon="home"></span><span>Início</span></a>
+          <a class="nav-link" href="#assistente" data-route="assistente"><span class="nav-icon" data-icon="chat"></span><span>Assistente virtual</span><span class="nav-badge">FAQ</span></a>
+          <a class="nav-link" href="#contracheques" data-route="contracheques"><span class="nav-icon" data-icon="file"></span><span>Contracheques</span></a>
+          <a class="nav-link" href="#solicitacoes" data-route="solicitacoes"><span class="nav-icon" data-icon="inbox"></span><span>Minhas solicitações</span><span class="nav-count" id="sidebar-request-count">0</span></a>
+          <a class="nav-link" href="#perguntas" data-route="perguntas"><span class="nav-icon" data-icon="help"></span><span>Perguntas frequentes</span></a>
+        </nav>
+
+        <div class="nav-caption nav-caption-admin">GESTÃO</div>
+        <nav class="main-nav">
+          <a class="nav-link" href="#painel-rh" data-route="painel-rh"><span class="nav-icon" data-icon="chart"></span><span>Painel do RH</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-card-icon" data-icon="support"></span>
+            <strong>Estamos aqui por você</strong>
+            <p>Precisa de uma ajuda mais próxima?</p>
+            <button type="button" class="text-button" data-action="contact-rh">Fale com o RH <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="sidebar-footer"><span class="status-dot"></span> Portal demonstrativo <span class="version-label">v1.0</span></div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button mobile-menu" type="button" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+              <span data-icon="menu"></span>
+            </button>
+            <div class="breadcrumb"><span>Portal</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Início</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <span class="demo-indicator"><span class="status-dot"></span> Ambiente demonstrativo</span>
+            <button class="icon-button notification-button" type="button" data-action="notifications" aria-label="Notificações">
+              <span data-icon="bell"></span><i aria-hidden="true"></i>
+            </button>
+            <div class="profile-wrap">
+              <button class="profile-button" type="button" data-action="toggle-profile" aria-expanded="false">
+                <span class="avatar" id="profile-avatar">AM</span>
+                <span class="profile-copy"><strong id="profile-name">Ana Martins</strong><small id="profile-role">Colaboradora</small></span>
+                <span class="profile-chevron" data-icon="chevron"></span>
+              </button>
+              <div class="profile-menu" id="profile-menu" hidden>
+                <p class="profile-menu-label">Visualizar experiência como</p>
+                <button type="button" data-role="employee"><span class="role-check"></span> Colaboradora</button>
+                <button type="button" data-role="admin"><span class="role-check"></span> Equipe de RH</button>
+                <div class="profile-menu-divider"></div>
+                <button type="button" data-action="about-demo"><span data-icon="info"></span> Sobre a demonstração</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="page-content" id="page-content" tabindex="-1"></div>
+        <footer class="page-footer">
+          <span>© 2026 CONECTA RH</span>
+          <span>Mais conexão. Mais clareza. Um RH mais acessível.</span>
+          <a href="#perguntas" data-route="perguntas">Ajuda e suporte</a>
+        </footer>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
